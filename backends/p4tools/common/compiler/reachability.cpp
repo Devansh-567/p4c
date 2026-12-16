@@ -447,7 +447,7 @@ void ReachabilityEngine::annotationToStatements(DCGVertexType node,
             s.insert(nd);
             continue;
         }
-        // TODO: This is nasty. I am not sure why a const cast should be allowed here.
+        
         const auto *v = dcg.getCallers(nd);
         if (v != nullptr) {
             if (!(*v->begin())->is<IR::MethodCallStatement>() &&
@@ -461,7 +461,7 @@ void ReachabilityEngine::annotationToStatements(DCGVertexType node,
 }
 
 void ReachabilityEngine::addTransition(DCGVertexType left,
-                                       const std::unordered_set<DCGVertexType> &rightSet) {
+                                        std::unordered_set<DCGVertexType> &rightSet) {
     for (const auto *right : rightSet) {
         auto i = userTransitions.find(left);
         if (i == userTransitions.end()) {
